@@ -1,10 +1,10 @@
 ---
 title: 建立您的應用程式
 description: 從您的網站在Playground中建立Adobe LLM應用程式，或將您自己的存放庫新增到Cloud Manager。
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
 workflow-type: tm+mt
-source-wordcount: '2462'
-ht-degree: 1%
+source-wordcount: '2451'
+ht-degree: 0%
 ---
 
 # 建立您的應用程式 {#create-first-app}
@@ -29,7 +29,6 @@ LLM應用程式需要兩個存放庫，一個存放庫用於其動作處理常�
 | 您提供 | 應用程式名稱、您的網站URL、AEM程式和資料區域。 | 兩個存放庫已新增至[!DNL Cloud Manager]、應用程式名稱和資料區域。 |
 | 存放庫 | Adobe會在[!DNL GitHub]上建立並代管這些專案。 您可以邀請共同作業人員一起工作。 | 您的存放庫，位於[!DNL GitHub]、[!DNL GitHub Enterprise]、[!DNL GitLab]、[!DNL Bitbucket]或[!DNL Azure DevOps]。 |
 | 動作 | Adobe會分析您的網站、產生動作、審查動作，並自動將應用程式部署到Stage （通常在30到40分鐘內）。 | 您可以從應用程式頁面開始產生動作，或自行建立動作，然後檢閱並部署。 |
-| 下一步 | [使用測試連結測試應用程式](#use-the-playground)。 | [建立動作](/help/guides/creating-actions.md)。 |
 
 UI將Playground描述為沙箱環境：您的生產網站、應用程式和現有設定沒有變更。 您尚無法將Playground應用程式移動到您自己的存放庫。 請參閱[移至您自己的存放庫](#move-to-your-own-repositories)。
 
@@ -106,7 +105,7 @@ Adobe在[!DNL GitHub]上代管Playground應用程式的存放庫。 若要使用
 
 - 存取應用程式所屬的[!DNL Cloud Manager]程式。
 - 兩個存放庫，一個用於動作處理常式，另一個用於Widget。 空白的存放庫沒有問題，包括僅包含其Git主機建立的README的存放庫。
-- 兩個存放庫[都已新增至Cloud Manager](https://experienceleague.adobe.com/zh-hant/docs/experience-manager-cloud-manager/content/managing-code/external-repositories)作為私人存放庫，其擁有權已驗證，且狀態為&#x200B;**就緒**。 [!DNL Cloud Manager]必須能夠寫入它們；唯讀存取權杖是不夠的。
+- 兩個存放庫[都已新增至Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories)作為私人存放庫，其擁有權已驗證，且狀態為&#x200B;**就緒**。 [!DNL Cloud Manager]必須能夠寫入它們；唯讀存取權杖是不夠的。
 
 只會列出您自行託管的存放庫。 不支援[!DNL Cloud Manager]中由Adobe託管的存放庫。
 
