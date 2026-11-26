@@ -1,9 +1,9 @@
 ---
 title: 以克勞德聯結器測試您的LLM應用程式
 description: 從您的Adobe LLM應用程式MCP伺服器URL建立Claude聯結器，並在交談中測試。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '690'
+source-wordcount: '754'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,9 @@ ht-degree: 0%
 
 ## 計畫需求
 
-使用遠端MCP的自訂聯結器可供免費、Pro、Max、Team和Enterprise方案使用。 免費帳戶支援一個自訂聯結器。 在「專案團隊」和「企業」中，授權擁有者在成員連線組織之前為其新增聯結器。 企業自訂角色也可以授予該許可權。
+使用遠端MCP的自訂聯結器可供免費、Pro、Max、Ultra、Team和Enterprise計畫使用。 免費帳戶支援一個自訂聯結器。 在「專案團隊」和「企業」中，授權擁有者在成員連線組織之前為其新增聯結器。 企業自訂角色也可以授予該許可權。
+
+**全域進入點**&#x200B;需要&#x200B;**Pro、Max、Ultra、Team或Enterprise**&#x200B;搭配[新的Claude體驗](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)；不免費提供。
 
 請參閱[Claude目前的自訂聯結器指示](https://claude.com/docs/connectors/custom/add-unlisted)，以取得計畫與組織控制項。 遠端MCP端點必須可從Claude的基礎結構連線，而不只是從本機瀏覽器連線。
 
@@ -36,7 +38,7 @@ ht-degree: 0%
 ## 新增自訂聯結器
 
 1. 開啟[自訂>聯結器](https://claude.ai/customize/connectors)。 對於全組織聯結器，授權擁有者會改為開啟[組織設定>聯結器](https://claude.ai/admin-settings/connectors)。
-2. 選取&#x200B;**[!UICONTROL 新增自訂聯結器]**，或針對組織流程選取&#x200B;**[!UICONTROL 新增]** > **[!UICONTROL 自訂]** > **[!UICONTROL 網頁]**。
+2. Select **[!UICONTROL 新增自訂聯結器]**，或針對組織流程&#x200B;**[!UICONTROL 新增]** > **[!UICONTROL 自訂]** > **[!UICONTROL 網頁]**。
 3. 如有要求，請輸入聯結器名稱，然後貼上完整的HTTPS MCP伺服器URL。
 4. 如果對話方塊有多個步驟，請選取&#x200B;**[!UICONTROL 繼續]**&#x200B;並檢閱偵測到的驗證設定：
    - 已停用驗證的公用應用程式&#x200B;**[!UICONTROL 無法登入]**。
@@ -60,7 +62,7 @@ ht-degree: 0%
 ## 測試聯結器
 
 1. 開始新的聊天。
-2. 在訊息方塊中選取&#x200B;**+** （或輸入`/`），將&#x200B;**[!UICONTROL 聯結器暫留]**，然後開啟您為此交談新增的聯結器。
+2. 訊息方塊中的Select **+** （或型別`/`）、將&#x200B;**[!UICONTROL 聯結器暫留]**，然後開啟您為此交談新增的聯結器。
 3. 提出符合其中一個產生之動作的問題。 例如： *給我看點咖啡。*
 
 確認：
@@ -71,6 +73,8 @@ ht-degree: 0%
 - Widget控制項如預期般運作。
 
 對於混合式驗證，請先呼叫公開動作而不登入。 然後呼叫受保護的動作，完成登入提示，並確認相同的請求之後會成功。 測試遺失的許可權和無效的輸入。
+
+如果您在&#x200B;**[!UICONTROL ChatGPT擴充功能]**&#x200B;中設定了&#x200B;**全域**&#x200B;進入點，請在連線應用程式後測試直接從&#x200B;**[!UICONTROL 成品]**&#x200B;開啟。 Claude只會辨識全域進入點的相同`openai/`中繼資料。 檢視[進入點設定和測試](/help/guides/chatgpt-extensions.md#test-global-thread)。
 
 變更應用程式後，重新部署並重複受影響的測試。 如果您需要變更聯結器的已儲存驗證設定，[!DNL Claude]可能會要求您移除並再次新增聯結器。
 
