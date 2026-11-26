@@ -1,7 +1,7 @@
 ---
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1180'
+source-wordcount: '1179'
 ht-degree: 0%
 ---
 # 代理程式導向的熒幕擷圖程式
@@ -68,7 +68,7 @@ iframe內的應用程式；請勿採用固定的影格索引。
 
 需要新資源時，請確認目標組織、網站、
 基礎結構選項、AEM程式和夾具名稱。 的
-LLM應用程式管理基礎架構，讓平台建立存放庫。 對於
+遊樂場應用程式，讓平台建立存放庫。 對於
 擁有存放庫路徑，使用兩個空白存放庫並在以下情況下取得核准：
 驗證會將其初始化。
 

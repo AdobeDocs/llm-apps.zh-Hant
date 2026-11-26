@@ -1,9 +1,9 @@
 ---
 title: 本機處理常式開發與測試
 description: Adobe LLM應用程式的處理常式專案結構、本機伺服器命令、MCP測試和單元測試。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '677'
+source-wordcount: '680'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,7 @@ ht-degree: 0%
 - npm.
 - 連結的處理常式存放庫的本機複製。
 
-針對[!DNL LLM Apps]受管理基礎結構，請先要求存放庫存取權，然後再按照此參考操作。 本機處理常式執行不需要Adobe憑證，但受保護的上游服務仍需要其自己的授權存取權。
+若為Playground應用程式，[請邀請您成為共同作業人員](/help/guides/create-app.md#playground-repository-access)，然後再參考此參考資料。 本機處理常式執行不需要Adobe憑證，但受保護的上游服務仍需要其自己的授權存取權。
 
 ## 專案結構
 

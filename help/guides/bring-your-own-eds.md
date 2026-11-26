@@ -2,9 +2,9 @@
 title: 自備Edge Delivery Services專案
 description: 將現有的Adobe Edge Delivery Services專案連線至Adobe LLM Apps動作。
 hidefromtoc: true
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '900'
+source-wordcount: '901'
 ht-degree: 1%
 ---
 
@@ -14,7 +14,7 @@ ht-degree: 1%
 >
 >所有AEM Sites Cloud Service客戶都可使用LLM應用程式來開發及管理自己的應用程式。 一旦計數開始，每個應用程式呼叫都會計入客戶的AEM Sites內容請求。 Adobe會在計量生效前宣告計量速率和開始日期。
 
-使用本指南連線相容的現有Edge Delivery Services (EDS)專案，或將Widget新增至您自行建立的動作。 現有專案為選用。 如果您設定自己的基礎結構，預設路徑會以兩個空白存放庫開始，平台會在[基礎結構設定](/help/guides/create-app.md)期間初始化。
+使用本指南連線相容的現有Edge Delivery Services (EDS)專案，或將Widget新增至您自行建立的動作。 現有專案為選用。 如果您使用自己的存放庫，預設路徑會從兩個空白存放庫開始，當您[建立應用程式](/help/guides/create-app.md#your-own-repositories)時，平台會將其初始化。
 
 如果平台自動建立您的Widget，請改為遵循[自訂產生的Widget](/help/guides/widgets.md)。 產生的專案已包含此處說明的SDK檔案、區塊、內容和動作設定。
 
@@ -166,7 +166,7 @@ EDS即時來源（例如`https://main--<repo>--<owner>.aem.live`）也會在發�
 
 以您上述驗證的相同工作網站原點和頁面取代範例。 使用最低許可權設定CSP網域和瀏覽器許可權。 EDS來源必須允許用於兩個連線（例如頁面片段擷取）和資源（例如區塊指令碼和樣式）。 只有在Widget要求時才新增其他來源。
 
-選取「**[!UICONTROL 儲存變更]**」，然後重新部署到您正在測試的環境。 儲存的Widget設定在部署前不會更新正在執行的MCP伺服器。
+Select **[!UICONTROL 儲存變更]**，然後重新部署至您正在測試的環境。 儲存的Widget設定在部署前不會更新正在執行的MCP伺服器。
 
 如需欄位定義，請參閱[動作和Widget欄位](/help/reference/reference-docs.md)。
 

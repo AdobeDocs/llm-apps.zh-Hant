@@ -1,9 +1,9 @@
 ---
 title: 自訂產生的EDS Widget
 description: 瞭解並自訂Adobe LLM應用程式自動建立的Edge Delivery Services Widget。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1163'
+source-wordcount: '1165'
 ht-degree: 0%
 ---
 
@@ -25,7 +25,7 @@ ht-degree: 0%
 
 ## 尋找產生的Widget
 
-開啟在[基礎結構設定](/help/guides/create-app.md)期間連線的EDS存放庫。 如果您使用[!DNL LLM Apps]受管理基礎結構，請先要求程式碼存取權，然後再繼續。 每個產生的Widget都是一個EDS區塊：
+當您[建立應用程式](/help/guides/create-app.md)時，請開啟已連線的EDS存放庫。 若是遊樂場應用程式，[請先邀請您成為共同作業人員](/help/guides/create-app.md#playground-repository-access)。 每個產生的Widget都是一個EDS區塊：
 
 ```text
 blocks/
