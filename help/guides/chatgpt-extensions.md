@@ -1,9 +1,9 @@
 ---
 title: 設定ChatGPT擴充功能
-description: 設定僅限ChatGPT的進入點、動作圖示、顯示偏好設定和撰寫者提及，以及需求和疑難排解。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+description: 設定ChatGPT擴充功能，包括Claude也支援的全域進入點，以及需求和疑難排解。
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1724'
+source-wordcount: '1891'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 >
 >所有AEM Sites Cloud Service客戶都可使用LLM應用程式來開發及管理自己的應用程式。 一旦計數開始，每個應用程式呼叫都會計入客戶的AEM Sites內容請求。 Adobe會在計量生效前宣告計量速率和開始日期。
 
-**這些是僅限ChatGPT的擴充功能。** 他們未在[!DNL Claude]或其他LLM平台中設定功能。 您的應用程式仍可透過其標準動作和Widget在這些平台中運作。
+這些設定使用OpenAI擴充功能中繼資料，並在&#x200B;**[!UICONTROL ChatGPT擴充功能]**&#x200B;中設定。 **全域進入點也可使用相同的`openai/`中繼資料在[!DNL Claude]**&#x200B;中運作；不需要個別的設定。 此相容性只適用於全域輸入點，不適用於本指南中的「執行緒」或「檔案」輸入點、顯示偏好設定、撰寫器提及或其他ChatGPT Widget功能。
 
 使用&#x200B;**[!UICONTROL ChatGPT副檔名]**，讓使用者直接開啟您的應用程式、將其放在交談旁邊、檢視支援的檔案，或在撰寫訊息時尋找專案。
 
@@ -28,11 +28,7 @@ ht-degree: 0%
 - 現有的LLM應用程式、編輯其動作的許可權，以及工作的工作動作。
 - 已發佈的Widget，可直接開啟或檢視檔案。 僅限文字的動作可提供提及搜尋，但無法提供進入點。
 - `@adobe/llm-apps-runtime` 1.3.0，而針對Widget功能，`@adobe/llmapps-sdk` 0.2.1或更新版本的支援版本。 請您的應用程式維護者確認兩個版本，並視需要更新提供的Widget指令碼。
-- 連線的應用程式以及支援所選擴充功能的使用者端。
-
->[!IMPORTANT]
->
->可用性因使用者端而異。 檔案進入點是&#x200B;**僅案頭**；撰寫者提及需要&#x200B;**案頭或工作瀏覽器**。 OpenAI的Web支援欄不包括傳統[!DNL ChatGPT]。 請先檢查[平台支援](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support)，然後再進行測試。
+- 連線的應用程式和相容的使用者端。 若為[!DNL ChatGPT]，請檢查[平台支援](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support)。
 
 >[!IMPORTANT]
 >
@@ -42,11 +38,11 @@ ht-degree: 0%
 
 1. 開啟應用程式並選取&#x200B;**[!UICONTROL 動作]**。
 1. 開啟您要設定的動作。
-1. 選取&#x200B;**[!UICONTROL ChatGPT延伸模組]**&#x200B;標籤。
+1. Select **[!UICONTROL ChatGPT擴充功能]**&#x200B;標籤。
 
 建立動作時也可使用標籤。 本指南使用現有的已稽核動作。
 
-編輯後選取&#x200B;**[!UICONTROL 儲存變更]**。 若要發佈設定，請依照[部署您的應用程式](/help/guides/deploy-your-app.md)和[重新整理ChatGPT連線](/help/guides/test-in-chatgpt.md#refresh-after-app-changes)操作。
+Select **[!UICONTROL 編輯後儲存變更]**。 若要發佈設定，請依照[部署您的應用程式](/help/guides/deploy-your-app.md)，然後[重新整理ChatGPT連線](/help/guides/test-in-chatgpt.md#refresh-after-app-changes)或依照[Claude聯結器測試指示](/help/guides/test-in-claude.md)進行。
 
 ## 選擇使用者開啟您的應用程式的位置 {#configure-entrypoints}
 
@@ -61,7 +57,7 @@ ht-degree: 0%
 
    | 類型 | 結果 |
    |---|---|
-   | **[!UICONTROL 全域]** | 從導覽開啟目錄全熒幕 |
+   | **[!UICONTROL 全域]** | 直接從ChatGPT導覽或克勞德成品開啟目錄 |
    | **[!UICONTROL 執行緒]** | 開啟目錄，作為交談旁的索引標籤 |
    | **[!UICONTROL 檔案]** | 在自訂檢視器中開啟相符的檔案 |
 
@@ -72,13 +68,13 @@ ht-degree: 0%
 
 ![ChatGPT延伸模組 — 為Home動作選取全域和執行緒，取消勾選檔案並共用選用圖示URL](/help/assets/guide-chatgpt-extensions/global-thread-entrypoints.png)
 
-**預期結果：**&#x200B;從[全域]的導覽開啟目錄，或作為[執行緒]的交談端索引標籤。
+**預期結果：**&#x200B;直接在[!DNL ChatGPT]或[!DNL Claude]中開啟全域目錄，或在[!DNL ChatGPT]中開啟對話端索引標籤。
 
 ### 從導覽或交談開啟 {#test-global-thread}
 
 下列使用者提供的熒幕擷取畫面說明&#x200B;**首頁**&#x200B;儀表板，而非目錄範例。 導覽和功能表位置可能會因使用者端而異。
 
-針對&#x200B;**全域**，請開啟導覽功能表，然後選取應用程式的進入點。 在此範例中，進入點是&#x200B;**Home**。
+在&#x200B;**[!DNL ChatGPT]**&#x200B;中，針對&#x200B;**全域**，開啟導覽功能表並選取應用程式的進入點。 在此範例中，進入點是&#x200B;**Home**。
 
 ![全域ChatGPT視窗，其導覽功能表已開啟，且[首頁]反白顯示為全域進入點](/help/assets/guide-chatgpt-extensions/global-entrypoint-menu.png)
 
@@ -90,11 +86,31 @@ ht-degree: 0%
 
 ![具有側欄、模糊交談和主儀表板開啟的完整ChatGPT視窗](/help/assets/guide-chatgpt-extensions/thread-entrypoint-open.png)
 
+>[!IMPORTANT]
+>
+>[!DNL Claude]也支援使用相同`openai/`中繼資料的&#x200B;**全域進入點**。 不需要個別設定。
+
+需要&#x200B;**Claude Pro、Max、Ultra、Team或Enterprise**&#x200B;搭配[新的Claude體驗](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)；不免費提供。
+
+若要在&#x200B;**[!DNL Claude]**&#x200B;中開啟全域進入點：
+
+1. [將您的應用程式連線到Claude](/help/guides/test-in-claude.md#add-the-custom-connector)。
+1. 側邊欄中的Select **[!UICONTROL 成品]**。 在「**[!UICONTROL 」下]**，選取應用程式的進入點。 視需要捲動該列。
+1. 或者，選取側邊欄中&#x200B;**[!UICONTROL 成品]**&#x200B;旁的&#x200B;**+**，然後從選單中選擇進入點。 在此範例中，選取連線應用程式&#x200B;**測試llm應用程式**&#x200B;下的&#x200B;**首頁**。
+
+![克勞德人工因素功能表顯示連線測試llm應用程式聯結器的主全域進入點](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-menu.png)
+
+**預期結果：**&#x200B;首頁Widget直接在[!DNL Claude]中開啟，不需要提示或輸入引數。
+
+![Claude顯示從全域進入點開啟的[首頁]儀表板，主控制元件Claude和全熒幕顯示模式](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-open.png)
+
 ### 在您的應用程式中開啟支援的檔案 {#file-entrypoint}
+
+檔案進入點需要[!DNL ChatGPT]案頭。
 
 對於已準備的CSV目錄檢視器：
 
-1. 選取「**[!UICONTROL 檔案]**」核取方塊，選取「**[!UICONTROL 新增副檔名]**」，然後輸入`.csv`。 將每個支援的擴充功能新增至其欄位。
+1. Select **[!UICONTROL 檔案]**&#x200B;核取方塊，選取&#x200B;**[!UICONTROL 新增副檔名]**，然後輸入`.csv`。 將每個支援的擴充功能新增至其欄位。
 1. 在&#x200B;**[!UICONTROL 動作詳細資料]** > **[!UICONTROL 輸入引數]**&#x200B;下，確認名稱為`file`且接受`name`和`resourceUri`的&#x200B;**物件**&#x200B;引數。 如果沒有`file`引數，則選取「檔案」會新增選用的「物件」輸入；請檢查任何現有的定義。 不需要其他輸入。 如果也選取了[全域]或[執行緒]，則保留`file`選項。
 1. 在支援的案頭使用者端中，使用您的應用程式開啟非敏感的`.csv`檔案。
 
@@ -109,7 +125,7 @@ ht-degree: 0%
 在&#x200B;**[!UICONTROL 顯示模式]**&#x200B;下：
 
 1. 將模型&#x200B;**啟動時的**&#x200B;顯示設定為`inline`、`fullscreen`或&#x200B;**[!UICONTROL 無喜好設定]**。
-1. 選取Widget的&#x200B;**[!UICONTROL 支援的資源顯示模式]**：內嵌、全熒幕或兩者。 保留兩者皆未勾選以使用主機預設值。
+1. Select Widget的&#x200B;**[!UICONTROL 支援的資源顯示模式]**：內嵌、全熒幕或兩者。 保留兩者皆未勾選以使用主機預設值。
 1. 選擇&#x200B;**[!UICONTROL 初始資源顯示]**。 如果您選取了支援的模式，則必須包含初始模式。
 
 這些是偏好設定；[!DNL ChatGPT]選擇最終簡報。 全熒幕不會建立側面板標籤：請針對該使用「執行緒」進入點。
@@ -121,6 +137,8 @@ ht-degree: 0%
 ## 讓人們在撰寫器中尋找資源 {#composer-mentions}
 
 撰寫器提及可讓使用者在撰寫訊息時搜尋及選取目錄專案。 使用已傳回可選搜尋結果的動作。
+
+使用[!DNL ChatGPT]案頭或工作瀏覽器，而非傳統[!DNL ChatGPT]網頁。
 
 1. 開啟搜尋動作並選取&#x200B;**[!UICONTROL 動作詳細資料]**。
 1. 確認名為`query`的&#x200B;**字串**&#x200B;輸入接受空白文字，不含其他必要輸入。
@@ -151,7 +169,7 @@ SDK也支援ChatGPT專用的深層連結、延伸選取內容、可編輯的草�
 | 如果您的介面工具集提供 | 嘗試 |
 |---|---|
 | 專案的連結 | 開啟連結，並確認目標產品已出現 |
-| 選取範圍內容 | 選取不敏感產品並詢問相關問題 |
+| 選取範圍內容 | Select為不敏感產品，需詢問相關問題 |
 | 草稿或新交談控制項 | 確認訊息在預期位置開啟，且草稿未自動提交 |
 
 基本Widget訊息和其他標準SDK API並非ChatGPT專用。 請詢問您的維護者您的Widget實作哪些擴充功能；請參閱[SDK檔案](https://www.npmjs.com/package/@adobe/llmapps-sdk)。
@@ -166,7 +184,7 @@ SDK也支援ChatGPT專用的深層連結、延伸選取內容、可編輯的草�
 
 | 您所看到的內容 | 該做什麼 |
 |---|---|
-| 遺失一個或多個控制項 | 檢查[使用者端支援](#before-you-begin)。 若為進入點，請確認已設定Widget。 這些擴充功能不適用於Claude或其他主機 |
+| 遺失一個或多個控制項 | 檢查[使用者端支援](#before-you-begin)。 若為進入點，請確認已設定Widget。 克勞德相容性僅適用於全域輸入點；連線應用程式並檢視成品 |
 | 將報表儲存為不相容的必要輸入 | 全域/執行緒供給沒有輸入、檔案供給`file`及提及供給`query`。 要求維護者解決不符問題；請勿移除動作所需的輸入 |
 | 檔案設定或檢視失敗 | 新增支援的延伸，確認物件`file`輸入，並使用相容的案頭使用者端。 Widget必須實作該檔案格式 |
 | 檔案儲存失敗 | 確認編輯支援和寫入許可權。 調解衝突而非覆寫較新的內容；減少過大的內容 |
@@ -177,7 +195,7 @@ SDK也支援ChatGPT專用的深層連結、延伸選取內容、可編輯的草�
 | 無法載入動作 | 提供時使用&#x200B;**[!UICONTROL 重新嘗試載入應用程式動作]**&#x200B;或&#x200B;**[!UICONTROL 重新整理應用程式動作]** |
 | 草稿建立失敗 | 檢查使用者端支援。 不要自動傳送原本作為草稿的訊息 |
 | 缺少已儲存的變更 | 部署到已測試的環境、重新整理連線，並確認已發佈Widget變更 |
-| 儲存不支援的設定進入點區塊 | 選取支援的「全域」、「螺紋」或「檔案」核取方塊，或保留所有核取方塊 |
+| 儲存不支援的設定進入點區塊 | Select支援的「全域」、「執行緒」或「檔案」核取方塊，或保留所有未核取的核取方塊 |
 
 如需支援，請記錄應用程式、環境、使用者端、失敗步驟和可見錯誤。 請勿包含權杖、私人URL或敏感資料。
 

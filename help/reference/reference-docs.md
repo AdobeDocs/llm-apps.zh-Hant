@@ -1,9 +1,9 @@
 ---
 title: 動作和Widget欄位
 description: Adobe LLM應用程式中動作中繼資料、引數、Widget、CSP和許可權的欄位定義。
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1173'
+source-wordcount: '1197'
 ht-degree: 2%
 ---
 
@@ -125,15 +125,15 @@ ht-degree: 2%
 
 ## ChatGPT擴充功能欄位 {#chatgpt-extension-fields}
 
-這些選擇性設定僅限ChatGPT；它們不會設定Claude或其他LLM平台。 可用性因ChatGPT使用者端而異。 如需需求和步驟，請參閱[設定ChatGPT擴充功能](/help/guides/chatgpt-extensions.md)。
+這些選擇性設定使用OpenAI擴充功能中繼資料。 全域進入點也可在[!DNL Claude]中使用`openai/`的中繼資料和組態；此相容性不會延伸至此區段中的其他設定。 可用性因主機和使用者端而異。 如需需求和步驟，請參閱[設定ChatGPT擴充功能](/help/guides/chatgpt-extensions.md)。
 
 ### 進入點和動作圖示
 
-入口點需要一個Widget。 為同一個Widget選取「全域」、「螺紋」和「檔案」的任意組合，或保留全部未勾選。 全域和執行緒在沒有輸入的情況下叫用動作；檔案僅提供`file`物件。 其他必要的輸入會導致對應的進入點無法運作。 如果檔案與全域或執行緒結合，`file`必須是選擇性的。
+入口點需要一個Widget。 Select會針對相同Widget保留「全域」、「執行緒」和「檔案」的任意組合，或維持未勾選狀態。 全域和執行緒在沒有輸入的情況下叫用動作；檔案僅提供`file`物件。 其他必要的輸入會導致對應的進入點無法運作。 如果檔案與全域或執行緒結合，`file`必須是選擇性的。
 
 | 欄位 | 說明 |
 |---|---|
-| **使用者可以開啟此應用程式的位置** | 「全域」（導覽中的全熒幕）、「對話方塊」（對話方塊內容標籤）和「檔案」（符合檔案副檔名的自訂檢視器）的核取方塊。 可選取多種型別 |
+| **使用者可以開啟此應用程式的位置** | 全域（從ChatGPT導覽或Claude成品直接開啟）、對話串（ChatGPT交談端內容標籤）和檔案（在ChatGPT中比對檔案副檔名的自訂檢視器）的核取方塊。 可選取多種型別 |
 | **圖示URL** | 選擇性動作圖示與其進入點共用。 接受HTTP(S) URL或資料URI；偏好使用公用HTTPS影像URL。 變更或清除URL會取代任何儲存的圖示變體 |
 | **副檔名** | 檔案進入點至少有一個副檔名，例如`.csv`。 編輯器在省略時新增前導點 |
 
