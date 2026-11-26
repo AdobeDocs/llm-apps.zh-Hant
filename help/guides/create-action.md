@@ -1,9 +1,9 @@
 ---
 title: 從頭開始建立動作
-description: 定義動作中繼資料、實作其處理常式、連線EDS Widget、測試它，以及使用Adobe LLM應用程式進行部署。
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+description: 在Adobe LLM應用程式中定義動作，然後使用AI編碼助理或手動建立其處理常式和EDS Widget，並進行測試和部署。
+source-git-commit: a01299ed1498ad865a87dffed1d956e049a76586
 workflow-type: tm+mt
-source-wordcount: '1582'
+source-wordcount: '2431'
 ht-degree: 0%
 ---
 
@@ -17,21 +17,102 @@ ht-degree: 0%
 >
 >本指南假設您已基本熟悉Adobe Edge Delivery Services (EDS)。 如果您是EDS的新手，請先閱讀[EDS開發人員教學課程](https://www.aem.live/developer/tutorial)和[探索區塊](https://www.aem.live/docs/exploring-blocks)以瞭解基本知識（區塊、`decorate`函式和EDS專案結構），然後再連線Widget。
 
-新增平台未建立的功能。 在[!DNL LLM Apps]中定義動作、在連結的存放庫中寫入其處理常式，並視需要新增Widget。
+新增平台未建立的功能。 在[!DNL LLM Apps]中定義動作，然後建置其處理常式，如果動作顯示視覺化結果，則建置其Widget。
 
-**在本指南中：**&#x200B;瞭解如何定義動作、實作其處理常式，以及連線選用的Widget。 在本機測試動作、部署應用程式，然後在支援的LLM平台中嘗試該動作。
+**在本指南中：**&#x200B;瞭解如何使用AI編碼助理建立新動作，該助理會為您寫入和檢查處理常式和Widget。 後續章節將詳細說明每個零件，以供檢閱或手動建立動作。
 
-針對您的第一個應用程式，從[基礎結構設定](/help/guides/create-app.md)開始，然後[建立動作](/help/guides/creating-actions.md)。 「建立動作」指南說明從網站自動產生和手動建立。
+針對您的第一個應用程式，從[建立您的應用程式](/help/guides/create-app.md)開始，然後[建立動作](/help/guides/creating-actions.md)。 「建立動作」指南說明從網站自動產生和手動建立。
 
 ## 開始之前
 
 您需要：
 
-- 現有的LLM應用程式。
-- 連結的處理常式存放庫。
-- 存放庫的本機複製及其相依性已安裝。
-- EDS專案（如果動作顯示Widget）。
-- 生產結果的清除API或資料來源。
+- LLM應用程式
+- 存取應用程式的處理常式和EDS存放庫。 若為Playground應用程式，[請邀請您成為共同作業人員](/help/guides/create-app.md#playground-repository-access)。
+
+## 動作如何結合在一起
+
+一個動作最多有四個部分，每個部分位於不同的位置：
+
+| 部分 | 其所在位置 | 作用 |
+|---|---|---|
+| 動作中繼資料 | [!DNL LLM Apps] UI | 名稱、程式碼識別碼、說明、輸入引數和Widget設定。 LLM平台會使用說明來決定何時呼叫動作。 |
+| 處理常式 | 處理常式存放庫，`actions/<code-identifier>/index.js` | LLM平台呼叫動作時執行。 傳回`content`中的文字和`structuredContent`中Widget的資料。 |
+| Widget區塊 | EDS存放庫，`blocks/<code-identifier>/` | 在LLM平台內呈現處理常式的`structuredContent`。 |
+| Widget頁面 | 您的EDS內容，已發佈 | 包含區塊的頁面。 其URL是動作的&#x200B;**[!UICONTROL Widget URL]**。 |
+
+當使用者的提示符合動作時，LLM平台會呼叫處理常式。 然後它會載入Widget頁面，並將處理常式結果傳遞至區塊。 純文字動作只需要中繼資料和處理常式。
+
+## 使用AI編碼助理建立動作 {#build-with-ai}
+
+每個處理常式存放庫都包含`.claude/skills/`中的代理程式技能`llm-apps-action-author`。 代理程式技能是AI編碼助理為符合任務載入的一組指示和指令碼。 根據動作的程式碼識別碼和輸入引數，技能會指示助理員：
+
+- 編寫處理常式、其測試和範例輸入。
+- 寫入EDS Widget區塊，以便讀取處理常式傳回的精確資料。
+- 執行檢查：測試、lint，以及處理常式與區塊之間的合約檢查。
+- 說明[!DNL LLM Apps]中剩餘的步驟，以及您的EDS內容，並填入URL。
+
+若要使用助理建立動作：
+
+1. 依照[建立動作中繼資料](#create-the-action-metadata)的說明，在[!DNL LLM Apps]中建立動作。 記下其&#x200B;**[!UICONTROL 代碼識別碼]**&#x200B;和輸入引數。 如果您不確定如何描述此動作，請在儲存之前向助理尋求描述相關協助。
+1. 將處理常式存放庫和EDS存放庫複製到相同的父資料夾：
+
+   ```text
+   my-app/        ← handler repository
+   my-app-eds/    ← EDS repository
+   ```
+
+   此技能會尋找名稱類似處理常式存放庫的EDS存放庫，其尾碼為`-eds`。 否則，請在提示中包含EDS存放庫路徑。
+
+1. 在AI編碼助理中開啟處理常式存放庫。 如果助理未自動從`.claude/skills/`載入技能，請以[讀取`.claude/skills/llm-apps-action-author/SKILL.md`並跟隨它]開始您的提示。
+1. 輸入提示，為程式碼識別碼、輸入引數、動作是否有Widget及其功能命名。 請參閱下列範例。
+1. 檢閱變更和摘要。 然後完成助理員列出的步驟：推送兩個存放庫、[發佈Widget頁面](#publish-the-widget-page)、設定Widget URL，以及[部署和測試](#deploy-and-test)。
+
+### 提示範例
+
+使用呼叫API的Widget執行動作：
+
+```text
+I created the action search-products in LLM Apps. Its parameters are category
+(string, optional) and query (string, optional). Implement the handler: call the
+product API whose origin is in the PRODUCT_API_ORIGIN app variable and return the
+matching products. Create its EDS widget block in ../my-app-eds that shows the
+products as cards.
+```
+
+預留位置動作，若要先嘗試端對端流程：
+
+```text
+I created the action savings-calculator with no parameters. Write a placeholder
+handler and a static EDS widget block for it.
+```
+
+純文字動作：
+
+```text
+Implement the text-only action order-status. It takes order_id (string, required)
+and returns the order status as text. It has no widget.
+```
+
+動作尚不存在：
+
+```text
+I want an action that compares two products side by side. Walk me through creating
+it in LLM Apps, help me write its description, then implement it.
+```
+
+變更為現有動作：
+
+```text
+I added the parameter max_results (integer, optional) to search-products in
+LLM Apps. Update the handler, tests, and widget block.
+```
+
+>[!IMPORTANT]
+>
+>合併產生的程式碼前，請先檢閱程式碼，就像檢閱任何貢獻一樣。 助理會建立有效且經過測試的起點；生產行為（例如API和最終Widget設計的錯誤處理）由您負責。
+
+本指南的其餘部分詳細說明每個步驟。 用它來檢閱助理的工作，或手動建立動作。
 
 ## 計畫動作
 
@@ -60,7 +141,7 @@ Widget: product cards
 
 將相關但不同的工作分開。 針對產品搜尋和產品購買使用個別動作，因為這些工作具有不同的輸入、風險和確認需求。
 
-## 建立動作中繼資料
+## 建立動作中繼資料 {#create-the-action-metadata}
 
 開啟應用程式並選取&#x200B;**[!UICONTROL 動作]**，然後選取&#x200B;**[!UICONTROL 建立動作]**。
 
@@ -190,11 +271,11 @@ https://main--<repo>--<owner>.aem.live/<widget-page>
 
 ![建立新動作 — CSP設定包含資源、連線、框架、重新導向及基礎URI網域清單](/help/assets/guide-create-action/widget-csp.png)
 
-如果EDS專案或Widget頁面尚不存在，請完成[自攜EDS專案](/help/guides/bring-your-own-eds.md)，然後返回動作。
+如果Widget頁面尚未存在，暫時將範本URL保留空白。 在您[發佈Widget頁面](#publish-the-widget-page)後完成這些設定。
 
 ## 儲存動作
 
-選取&#x200B;**[!UICONTROL 建立新動作]**。 此動作會顯示在具有&#x200B;**未部署**&#x200B;徽章的「動作」頁面上。
+Select **[!UICONTROL 建立新動作]**。 此動作會顯示在具有&#x200B;**未部署**&#x200B;徽章的「動作」頁面上。
 
 儲存會建立中繼資料，但動作仍需要處理常式。
 
@@ -388,21 +469,110 @@ npm run dev:local
 3. 驗證`content`和`structuredContent`。
 4. 測試無效和空白的請求。
 
-## 連線和測試Widget
+## 建立Widget區塊 {#build-the-widget-block}
 
-如果動作有Widget：
+略過本節，進行純文字動作。
 
-1. 讓Widget讀取處理常式的`structuredContent`。
-2. 使用安全DOM API （例如`textContent`）轉譯外部值。
-3. 新增載入、空白和錯誤狀態。
-4. 在本機預覽EDS頁面。
-5. 驗證CSP、CORS和Widget URL。
+Widget是EDS存放庫中的Edge Delivery Services區塊。 在動作的程式碼識別碼後面命名區塊資料夾：
 
-參閱[自備EDS專案](/help/guides/bring-your-own-eds.md)。
+```text
+blocks/
+└── search-products/
+    ├── search-products.js
+    └── search-products.css
+```
 
-## 部署和測試
+Widget頁面會載入使用此名稱的區塊，因此名稱必須完全相符。
 
-1. 認可並推送處理常式和Widget變更。
+區塊會匯出標準EDS `decorate`函式。 在LLM平台中，Widget指令碼`aem-embed.js`會傳遞橋接器作為第二個引數，而區塊會從`bridge.toolResult`讀取處理常式結果：
+
+```javascript
+// Sample data with the same shape as the handler's structuredContent.
+const PREVIEW_RESULT = {
+  products: [{ id: 'P-100', name: 'Product A', price: '$20' }],
+  total: 1
+};
+
+function render(block, data, isError) {
+  const products = Array.isArray(data?.products) ? data.products : [];
+  if (isError || products.length === 0) {
+    const message = document.createElement('p');
+    message.textContent = isError ? 'Product search is unavailable.' : 'No matching products were found.';
+    block.replaceChildren(message);
+    return;
+  }
+  const list = document.createElement('ul');
+  products.forEach((product) => {
+    const item = document.createElement('li');
+    item.textContent = `${product.name} – ${product.price}`;
+    list.append(item);
+  });
+  block.replaceChildren(list);
+}
+
+export default async function decorate(block, bridge) {
+  const live = bridge?.isConnected && bridge.hostContext?.preview !== true;
+  if (!live) {
+    render(block, PREVIEW_RESULT, false);
+    return;
+  }
+  const result = await bridge.toolResult;
+  render(block, result?.structuredContent, result?.isError);
+  bridge.autoResize(block);
+}
+```
+
+請遵循下列規則：
+
+- 讀取處理常式在`structuredContent`中傳回的相同屬性名稱。 處理常式會在這裡傳回`products`和`total`。
+- 將`PREVIEW_RESULT`保留在處理常式實際結果的相同形狀。 未連線LLM平台時，預覽會顯示該專案。
+- 使用橋接器前請先檢查`bridge?.isConnected`。 直接EDS頁面檢視沒有連線的橋接器，`toolResult`永遠不會在沒有橋接器的情況下解析。
+- 顯示空白和錯誤狀態，而非空白Widget。
+- 使用安全DOM API （例如`textContent`）轉譯外部值。 請勿將外部資料串連至HTML。
+- 將區塊的CSS範圍設定為區塊類別，例如`.search-products`。
+
+若要預覽區塊及其範例資料，請在EDS存放庫中啟動本機EDS伺服器：
+
+```bash
+npx -y @adobe/aem-cli up
+```
+
+然後開啟`http://localhost:3000/tools/widget-preview.html?block=search-products`。 產生的EDS專案包含此預覽頁面，不需要內容頁面。
+
+如需完整Bridge API （例如主機樣式、後續訊息和呼叫其他動作），請參閱[自訂產生的Widget](/help/guides/widgets.md)。
+
+## 發佈Widget頁面 {#publish-the-widget-page}
+
+略過本節，進行純文字動作。
+
+1. 提交區塊並推送至EDS存放庫。 合併至`main`分支會發佈區塊代碼。
+1. 在您的EDS內容來源中，建立Widget的頁面。 產生的動作使用路徑`/eds-widgets/<code-identifier>-demo`，例如`/eds-widgets/search-products-demo`。
+1. 新增一個表格至頁面。 其單一標題儲存格為區塊名稱，即為程式碼識別碼：
+
+   | search-product |
+   |---|
+   |   |
+
+1. 預覽和發佈頁面。
+1. 確認將`.plain.html`附加至頁面URL會傳回該頁面，且該頁面包含`search-products`區塊。
+
+然後在[!DNL LLM Apps]中開啟動作，並選取&#x200B;**[!UICONTROL LLM Widget詳細資料]**。 在&#x200B;**[!UICONTROL 範本URL]**&#x200B;下，輸入：
+
+```text
+Script URL:
+https://main--<repo>--<owner>.aem.page/scripts/aem-embed.js
+
+Widget URL:
+https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
+```
+
+使用EDS網站提供頁面的來源。 EDS網站名稱可與GitHub存放庫和擁有者名稱不同。 將該來源新增至&#x200B;**[!UICONTROL CSP組態]**&#x200B;連線和資源網域，加上Widget從其中載入的任何其他來源。 Select **[!UICONTROL 儲存變更]**。
+
+儲存的Widget設定會在下次部署時生效。
+
+## 部署和測試 {#deploy-and-test}
+
+1. 認可並推送處理常式變更。 若為Widget動作，請確認區塊已合並且已發佈Widget頁面。
 2. [將應用程式](/help/guides/deploy-your-app.md)部署到Stage。
 3. 在[ChatGPT](/help/guides/test-in-chatgpt.md)或[Claude](/help/guides/test-in-claude.md)中測試應用程式。
 4. 使用符合動作的提示和不呼叫動作的無關提示來驗證動作選擇。
