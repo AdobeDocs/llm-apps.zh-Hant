@@ -1,9 +1,9 @@
 ---
 title: 升級現有應用程式
 description: 在啟用Adobe Analytics或Customer Journey Analytics之前，更新舊版Adobe LLM應用程式的執行階段和EDS SDK。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '803'
+source-wordcount: '806'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ ht-degree: 0%
 
 ## 開始之前 {#before-you-begin}
 
-您需要存取處理常式存放庫，以及針對具有EDS Widget的應用程式，存取連結至您應用程式的EDS存放庫。 如果您的應用程式使用[!DNL LLM Apps]受管理基礎架構，請先要求程式碼存取權，再進行更新。 請參閱[使用 [!DNL LLM Apps] 受管理基礎結構](/help/guides/create-app.md#adobe-managed-infrastructure)。
+您需要存取處理常式存放庫，以及針對具有EDS Widget的應用程式，存取連結至您應用程式的EDS存放庫。 若為Playground應用程式，[請先邀請您成為共同作業人員](/help/guides/create-app.md#playground-repository-access)，再進行更新。 請參閱[在遊樂場存放庫工作](/help/guides/create-app.md#playground-repository-access)。
 
 不需要建立其他應用程式。 僅更新支援版本以下的元件。 您可以重複使用符合[Analytics設定需求](/help/guides/analytics-setup.md#setup-checklist)的現有Adobe設定。
 

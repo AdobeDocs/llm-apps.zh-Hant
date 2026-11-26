@@ -1,9 +1,9 @@
 ---
 title: 使用您自己的身分提供者驗證一般使用者
 description: 開啟您Adobe LLM應用程式的一般使用者驗證，讓支援的LLM平台在呼叫受保護的動作之前，先將使用者登入您的身分提供者。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '2150'
+source-wordcount: '2151'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ ht-degree: 0%
 
 **在本指南中：**&#x200B;瞭解如何連線您的身分提供者，並選擇需要登入的動作。 在處理常式中使用已驗證的身分、部署應用程式，並測試登入和受保護的動作。
 
-驗證設定是進階工作。 先完成[基礎結構設定](/help/guides/create-app.md)、[建立動作](/help/guides/creating-actions.md)和[部署您的應用程式](/help/guides/deploy-your-app.md)。
+驗證設定是進階工作。 完成[建立您的應用程式](/help/guides/create-app.md)、[建立動作](/help/guides/creating-actions.md)以及[先部署您的應用程式](/help/guides/deploy-your-app.md)。
 
 ## 運作方式
 
@@ -119,7 +119,7 @@ ht-degree: 0%
 
 選取&#x200B;**[!UICONTROL 需要驗證所有動作]**&#x200B;變更&#x200B;**[!UICONTROL 無]**&#x200B;動作為&#x200B;**[!UICONTROL 必要]**，但保留已設定為&#x200B;**[!UICONTROL 選擇性]**&#x200B;的動作。 若要讓每個動作都需要登入，請個別將任何剩餘的&#x200B;**[!UICONTROL 選擇性]**&#x200B;資料列變更為&#x200B;**[!UICONTROL 必要]**。 清除核取方塊會傳回每個動作至&#x200B;**[!UICONTROL 無]**。
 
-完成時選取&#x200B;**[!UICONTROL 儲存]**。 驗證模式和範圍變更會與應用程式層級設定一併儲存。
+Select **[!UICONTROL 完成時儲存]**。 驗證模式和範圍變更會與應用程式層級設定一併儲存。
 
 >[!IMPORTANT]
 >

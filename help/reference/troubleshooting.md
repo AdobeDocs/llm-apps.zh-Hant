@@ -1,9 +1,9 @@
 ---
 title: 疑難排解Adobe LLM應用程式
 description: 解決一般基礎架構、動作產生、處理常式、Widget、部署、驗證和LLM平台連線問題。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1602'
+source-wordcount: '1674'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,8 @@ ht-degree: 0%
 
 | 症狀 | 嘗試什麼 |
 |---------|-------------|
-| [!DNL LLM Apps]受管理基礎結構設定失敗 | 在&#x200B;**安裝失敗**&#x200B;下讀取錯誤，然後選取&#x200B;**重試**。 如果頁面無法檢查進度，請選取&#x200B;**再次檢查**；在背景中繼續安裝 |
+| 遊樂場應用程式設定失敗 | 在&#x200B;**[!UICONTROL 安裝程式未完成]**&#x200B;下讀取錯誤，然後選取&#x200B;**[!UICONTROL 重試]**。 如果頁面無法檢查進度，請選取&#x200B;**[!UICONTROL 再次檢查]**；在背景中繼續安裝。 如果&#x200B;**[!UICONTROL 您的應用程式未部署到Stage]**&#x200B;出現，請檢閱動作並自行部署應用程式。 請參閱[建立遊樂場應用程式](/help/guides/create-app.md#playground-setup) |
+| **[!UICONTROL 檢查網站]**&#x200B;無法連線至網站 | 確認地址是不登入即載入的公用HTTPS網站，然後再次檢查。 勾選會以與產生動作相同的方式開啟網站。 請參閱[建立遊樂場應用程式](/help/guides/create-app.md#playground) |
 | 沒有可用的AEM程式 | 請要求您的管理員提供程式存取權。 如果載入失敗，請選取&#x200B;**重試載入程式** |
 | 新存放庫未出現 | 將存放庫新增至Cloud Manager程式作為私人存放庫，並等待其狀態為&#x200B;**就緒**，然後重新開啟存放庫清單。 不支援Cloud Manager中由Adobe託管的存放庫 |
 | 未連結任何Edge Delivery Services網站 | 不在GitHub上的Widget存放庫必須透過自備Git連結至Cloud Manager中的EDS網站。 連結它，然後再次選取&#x200B;**驗證存放庫**。 檢視[自備Git](https://www.aem.live/developer/byo-git) |
@@ -27,7 +28,7 @@ ht-degree: 0%
 | AEM網站設定或存取驗證失敗（GitHub Widget存放庫） | 遵循[設定AEM網站存取權](/help/guides/create-app.md#aem-site-access)。 對於新的Code Sync安裝，請完成其確認頁面精靈。 針對現有網站，請保留安裝，並要求網站管理員透過Adobe使用者管理員授與您的AEM帳戶`admin`存取權。 確認程式碼同步涵蓋Widget存放庫，然後選取&#x200B;**驗證AEM設定** |
 | 需要DA寫入許可權 | 要求DA組織管理員授予LLM應用程式中使用的Adobe帳戶寫入網站所有內容的存取權。 遵循[授予DA寫入存取權](/help/guides/create-app.md#da-write-access)，使用該帳戶登入，然後選取&#x200B;**驗證AEM設定**。 AEM網站角色未授予DA許可權 |
 | 無法驗證AEM或DA存取 | 請再次嘗試&#x200B;**驗證AEM安裝程式**，以暫時驗證失敗。 如果訊息回報存取遭拒，請在重試之前使用上述指示修正AEM或DA許可權 |
-| 建立應用程式時沒有產生動作 | 應用程式建立只會設定基礎結構。 在應用程式頁面上，選取&#x200B;**自動建置動作**，輸入&#x200B;**您的網站**，然後選取&#x200B;**建置我的動作**。 請參閱[建立動作](/help/guides/creating-actions.md) |
+| 使用您自己的存放庫建立應用程式時沒有產生動作 | 建立應用程式只會設定其存放庫。 在應用程式頁面上，選取&#x200B;**[!UICONTROL 自動建置動作]**，輸入&#x200B;**[!UICONTROL 您的網站]**，然後選取&#x200B;**[!UICONTROL 建置我的動作]**。 請參閱[建立動作](/help/guides/creating-actions.md)。 遊樂場應用程式會自動產生動作 |
 | 動作仍在產生中 | UI預估產生最多需要30分鐘。 在「動作」頁面上追蹤進度，或離開頁面並於稍後返回 |
 | 動作產生報表失敗 | 確認網站是透過HTTPS公開，且對於您自己的存放庫，存放庫存取權仍然有效。 如果問題仍然存在，請連絡LLM應用程式團隊，並提供顯示的錯誤訊息 |
 

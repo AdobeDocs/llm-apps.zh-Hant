@@ -1,9 +1,9 @@
 ---
 title: 自訂產生的動作處理常式
 description: 瞭解Adobe LLM應用程式處理常式合約、取代產生的範例資料，並讓處理常式輸出符合其Widget。
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '895'
+source-wordcount: '897'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ ht-degree: 0%
 
 ## 尋找產生的處理常式
 
-開啟在[基礎結構設定](/help/guides/create-app.md)期間連線的處理常式存放庫。 如果您使用[!DNL LLM Apps]受管理基礎結構，請先要求程式碼存取權，然後再繼續。
+開啟當您[建立應用程式](/help/guides/create-app.md)時所連線的處理常式存放庫。 若是遊樂場應用程式，[請先邀請您成為共同作業人員](/help/guides/create-app.md#playground-repository-access)。
 
 ```text
 actions/

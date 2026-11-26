@@ -1,9 +1,9 @@
 ---
 title: Adobe LLM應用程式概觀
 description: 瞭解什麼是Adobe LLM應用程式、其運作方式，以及如何開始建立您的應用程式。
-source-git-commit: 5a0959012e11cc46850cb5efd6e48e5258e54b0f
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '604'
+source-wordcount: '631'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 
 [!DNL Adobe LLM Apps]可讓您的品牌在受支援的AI助理（例如[!DNL ChatGPT]和[!DNL Claude]）內提供有用的動作，例如產品探索、可用性檢查或服務預訂。
 
->[!VIDEO](https://video.tv.adobe.com/v/3504884/?captions=chi_hant&learn=on&enablevpops)
+>[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
 您可以從[[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/)開啟[!DNL LLM Apps]，或直接移至[experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps)。
 
@@ -47,7 +47,7 @@ LLM平台叫用動作時所執行的伺服器端函式。 使用處理常式來�
 
 ### 小工具 {#widgets-eds}
 
-與LLM回覆一起顯示的視覺回應，例如卡片、輪播或表格。 產生的Widget是[!DNL Edge Delivery Services] (EDS)存放庫中的區塊。 使用[!DNL LLM Apps]受管理基礎架構，Adobe會為您準備並託管存放庫。 或者，連線您自己的存放庫。
+與LLM回覆一起顯示的視覺回應，例如卡片、輪播或表格。 產生的Widget是[!DNL Edge Delivery Services] (EDS)存放庫中的區塊。 在「遊樂場」應用程式中，Adobe會為您準備並託管存放庫。 或者，連線您自己的存放庫。
 
 ### MCP伺服器
 
@@ -71,10 +71,10 @@ LLM平台叫用動作時所執行的伺服器端函式。 使用處理常式來�
 
 ## 快速入門 {#choose-your-journey}
 
-建立應用程式和建立其動作是獨立的步驟：
+以下列三個步驟建立您的應用程式：
 
-1. [設定基礎結構](/help/guides/create-app.md)。 使用[!DNL LLM Apps]受管理基礎架構進行快速設定，或使用您自己的存放庫新增到[!DNL Cloud Manager]。
-2. [建立您的動作](/help/guides/creating-actions.md)。 請平台分析您的網站並產生動作，或自行建立。
+1. [建立您的應用程式](/help/guides/create-app.md)。 Select **[!UICONTROL 嘗試在Playground]**&#x200B;使用從您的網站建置的立即測試應用程式，或&#x200B;**[!UICONTROL 建立LLM應用程式]**&#x200B;以使用您自己的已新增到[!DNL Cloud Manager]的存放庫。
+2. [建立您的動作](/help/guides/creating-actions.md)。 Playground應用程式會自動產生、稽核及部署其動作到Stage。 對於具有您自己的存放庫的應用程式，讓平台分析您的網站並產生動作，或自行建立。
 3. [部署並測試應用程式](/help/guides/deploy-your-app.md)。 檢閱產生的工作、部署至中繼，並在支援的LLM平台中測試。
 
 自動產生可為您提供範例行為的起點。 在將應用程式提供給客戶使用之前，請[將您的處理常式連線至您的系統](/help/guides/customize-handler.md)以及[自訂介面工具集](/help/guides/widgets.md)。
