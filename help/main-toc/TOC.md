@@ -2,7 +2,7 @@
 user-guide-title: LLM應用程式指南
 breadcrumb-title: LLM 應用程式
 user-guide-description: 在支援的LLM平台中建置、自訂、部署和測試互動式體驗，例如使用Adobe LLM應用程式的ChatGPT。
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 02e98d7cd1f577139186cdf5becafe1a500dface
 workflow-type: tm+mt
 source-wordcount: '137'
 ht-degree: 5%
